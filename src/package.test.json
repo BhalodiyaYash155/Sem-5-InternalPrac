@@ -1,0 +1,44 @@
+{
+  "name": "notes-app-frontend-tests",
+  "version": "1.0.0",
+  "description": "Testing framework for Notes App Frontend",
+  "scripts": {
+    "test": "vitest",
+    "test:ui": "vitest --ui",
+    "test:coverage": "vitest --coverage",
+    "test:watch": "vitest --watch"
+  },
+  "devDependencies": {
+    "vitest": "^0.34.0",
+    "@testing-library/react": "^13.4.0",
+    "@testing-library/jest-dom": "^5.16.5",
+    "@testing-library/user-event": "^14.4.3",
+    "jsdom": "^20.0.0",
+    "@vitest/ui": "^0.34.0",
+    "@vitest/coverage-c8": "^0.33.0"
+  },
+  "vitest": {
+    "environment": "jsdom",
+    "setupFiles": ["./src/tests/setup.ts"],
+    "coverage": {
+      "reporter": ["text", "json", "html"],
+      "exclude": [
+        "node_modules/",
+        "src/tests/",
+        "**/*.d.ts"
+      ],
+      "threshold": {
+        "global": {
+          "branches": 75,
+          "functions": 80,
+          "lines": 75,
+          "statements": 75
+        }
+      }
+    },
+    "test": {
+      "include": ["src/**/*.test.{ts,tsx}"],
+      "globals": true
+    }
+  }
+}
